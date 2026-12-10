@@ -2,10 +2,10 @@
 
 
 // XXX Eliminar todo contenido malicioso...  strip_tags
-// XXX No hay Unicode en PHP 5   Ojo a la funciÛn ord() 
+// XXX No hay Unicode en PHP 5   Ojo a la funci√≥n ord() 
 
 
-$caracteresTransformables = array("·","È","Ì","Û","˙","¡","…","Õ","”","⁄","Ò","—","ƒ","«","À","œ","÷","‹","‰","Á","Î","Ô","ˆ","¸","ë","í","ì","î","Ñ","â","%","$","•","£","Ä","#","ô","&","<",">","Ö","˜","˜","◊","ø","ª","∂","±","´","©","ß","°","Æ","ï","*");
+$caracteresTransformables = array("√°","√©","√≠","√≥","√∫","√Å","√â","√ç","√ì","√ö","√±","√ë","√Ñ","√á","√ã","√è","√ñ","√ú","√§","√ß","√´","√Ø","√∂","√º","‚Äò","‚Äô","‚Äú","‚Äù","‚Äû","‚Ä∞","%","$","¬•","¬£","‚Ç¨","#","‚Ñ¢","&","<",">","‚Ä¶","√∑","√∑","√ó","¬ø","¬ª","¬∂","¬±","¬´","¬©","¬ß","¬°","¬Æ","‚Ä¢","*");
 $longitudArray = count($caracteresTransformables);
 $output = "";
 
@@ -58,7 +58,7 @@ $vRecurso2Nombre = "";
 $vRecurso2url = "";
 
 
-/*Transforma los caracteres no ascii a n˙meros de entidades v·lidos para xml*/
+/*Transforma los caracteres no ascii a n√∫meros de entidades v√°lidos para xml*/
 function funcion($contenidoFormulario)
 {
 	global $output;
@@ -389,19 +389,19 @@ function generaMicroformatos()
 	/*titulo*/
 	if ($vTitulo !== "")
 	{
-		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>TÌtulo:</dt><dd class="title">' . $vTitulo . '</dd>' . "\n";
+		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>T√≠tulo:</dt><dd class="title">' . $vTitulo . '</dd>' . "\n";
 	}
 
 	/*url -> identificador*/
 	if ($vUrl !== "")
 	{
-		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>DirecciÛn:</dt><dd><a href="' . $vUrl . '" class="identifier">' . $vUrl . '</a></dd>' . "\n";
+		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>Direcci√≥n:</dt><dd><a href="' . $vUrl . '" class="identifier">' . $vUrl . '</a></dd>' . "\n";
 	}
 
 	/*descripcion*/
 	if ($vDescripcion !== "")
 	{
-		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>DescripciÛn:</dt><dd class="description">' . $vDescripcion . '</dd>' . "\n";
+		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>Descripci√≥n:</dt><dd class="description">' . $vDescripcion . '</dd>' . "\n";
 	}
 
 	/*keywords*/
@@ -419,7 +419,7 @@ function generaMicroformatos()
 	/*idioma*/
 	if ($vIdioma !== "")
 	{
-		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>CÛdigo de idioma:</dt><dd class="language">' . $vIdioma . '</dd>' . "\n";
+		$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>C√≥digo de idioma:</dt><dd class="language">' . $vIdioma . '</dd>' . "\n";
 	}
 
 	/*Autor*/
@@ -443,7 +443,7 @@ function generaMicroformatos()
 	if ( ($vDerechos1Nombre !== "") && ($vDerechos1url !== "") ) {$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>Derechos:</dt><dd><a href="' . $vDerechos1url . '" class="license">' . $vDerechos1Nombre . '</a></dd>' . "\n";}
 
 	/*fecha creacion*/
-	if ($vFechaCreacion !== "") {$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>Fecha de creaciÛn:</dt><dd class="created">' . $vFechaCreacion . '</dd>' . "\n";}
+	if ($vFechaCreacion !== "") {$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>Fecha de creaci√≥n:</dt><dd class="created">' . $vFechaCreacion . '</dd>' . "\n";}
 
 	/*relacionado1*/
 	if ( ($vRecurso1Nombre !== "") && ($vRecurso1url === "") ) {$vContenidoMicroformatos = $vContenidoMicroformatos . "\t" . '<dt>Recurso relacionado:</dt><dd class="relation">' . $vRecurso1Nombre . '</dd>' . "\n";}

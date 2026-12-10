@@ -125,12 +125,6 @@ require ("textos_" . $lenguaje . ".inc");
 <a href="http://www.webposible.com/index.html"><img src="../../imagenes/webposible.png" alt="webposible" title="<?php echo $lang_titulo ?>" longdesc="http://www.webposible.org/logotipo-webposible.html#descripcion-logo" height="74" width="120" /></a>
 
 <img src="../../imagenes/cab-subopcion.png" alt="<?php echo $lang_subopcion ?>" height="74" width="31" />
-
-<!-- <a href="http://www.webposible.com/microformatos-dublincore/index.html"><img src="../../imagenes/cab-microformatos-dublin-core.png" alt="<?php echo $lang_alt_dublincore ?>"  width="68" height="74" /></a>
-
-<img src="../../imagenes/cab-subopcion.png" alt="<?php echo $lang_subopcion ?>" height="74" width="31" />
-
-<img src="../../imagenes/cab-dublin-core-metadata-gen.png" alt="Dublin Core Metadata Gen" height="74" width="200" /> -->
 <img src="../../imagenes/logo-dcmg.png" alt="Dublin Core Metadata Gen" width="600" height="54" border="0" />
 
 </div>
@@ -222,10 +216,10 @@ require ("textos_" . $lenguaje . ".inc");
 
 <select id="idioma" name="idioma">
 	<option value=""><?php echo $lang_idioma2 ?></option>
-	<option value="es">espaÒol</option>
+	<option value="es">espa√±ol</option>
 
 	<option value="en" xml:lang="en" lang="en">English</option>
-	<option value="ca" xml:lang="ca">Catal‡</option>
+	<option value="ca" xml:lang="ca">Catal√†</option>
 	<option value="eu" xml:lang="eu">Euskera</option>
 	<option value="gl" xml:lang="gl">Galego</option>
 </select>
@@ -429,7 +423,7 @@ require ("textos_" . $lenguaje . ".inc");
 
 	<dt><?php echo $lang_gen5 ?>:</dt><dd class="subject">Dublin Core, <?php echo $lang_gen6 ?>, <acronym title="Resource Description Framework" xml:lang="en" lang="en">RDF</acronym></dd>
 	<dt><?php echo $lang_gen7 ?>:</dt><dd class="language"><?php echo $lenguaje ?></dd>
-	<dt><?php echo $lang_aut1 ?>:</dt><dd><a href="http://www.webposible.com/autor.html" class="creator">Alejandro Gonzalo Bravo GarcÌa</a></dd>
+	<dt><?php echo $lang_aut1 ?>:</dt><dd><a href="http://www.webposible.com/autor.html" class="creator">Alejandro Gonzalo Bravo Garc√≠a</a></dd>
 	<dt><?php echo $lang_col1 ?>:</dt><dd><a href="http://css.artnau.com/" class="contributor" xml:lang="ca" lang="ca">Arnau Siches</a></dd>
 
 	<dt><?php echo $lang_edi1 ?>:</dt><dd><a href="http://www.webposible.com/" class="publisher">webposible.com</a></dd>
@@ -451,4 +445,5 @@ require ("textos_" . $lenguaje . ".inc");
 	<li><a href="http://www.w3.org/RDF/" title="RDF Resource Description Framework" hreflang="en" xml:lang="en" lang="en"><img src="http://www.w3.org/RDF/icons/rdf_developer_button.32" alt="RDF Resource Description Framework Developer Icon" height="32" width="76" /></a></li>
 </ul>
 
-</body></html>
+</body>
+</html>
