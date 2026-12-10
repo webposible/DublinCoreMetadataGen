@@ -133,9 +133,13 @@ require ("textos_" . $lenguaje . ".inc");
 	<li><?php echo $lang_lang1 ?> <acronym title="HyperText Markup Language" xml:lang="en" lang="en">HTML</acronym> <?php echo $lang_lang2 ?> <acronym title="eXtensible HyperText Markup Language" xml:lang="en" lang="en">XHTML</acronym> <?php echo ($lenguaje === "en")?$lang_lang1_1:"" ?>.</li>
 	<li><a href="http://www.webposible.com/microformatos-dublincore/index.html"><?php echo $lang_lang3 ?> <span xml:lang="en" lang="en">Dublin Core</span></a><?php echo $lang_lang5 ?><a href="../../microformatos-dublincore/microformats_dublin-core.html"><?php echo $lang_lang6 ?></a><?php echo $lang_lang7 ?><a href="../../microformatos-dublincore/index.html" hreflang="es" title="link to documentation in spanish"><?php echo $lang_lang8 ?></a>.</li>
 	<li><?php echo $lang_lang4 ?> <acronym title="Resource Description Framework" xml:lang="en" lang="en">RDF</acronym><?php echo $lang_lang4_1 ?>.</li>
+	<li><span xml:lang="en" lang="en">Microdata</span> Dublin Core.</li>
+	<li><span xml:lang="en" lang="en">RDFa</span> Dublin Core.</li>
+	<li><span xml:lang="en" lang="en">JSON-LD</span> Dublin Core.</li>
 
 
 </ul>
+<p><?php echo $lang_formats_extra ?></p>
 <p xml:lang="en"><strong>Get the source code</strong> at <a href="http://code.google.com/p/dublincoremetadatagen/">dublincoremetadatagen</a>, in Google Code.</p>
 <p><?php echo $lang_intro1 ?> <a href="#formulario" accesskey="0"><?php echo $lang_intro2 ?></a>. <?php echo $lang_intro3 ?>
 <?php if ($lenguaje === "es")
@@ -365,6 +369,9 @@ require ("textos_" . $lenguaje . ".inc");
 	<li><a href="#resultados-metadatos"><?php echo $lang_a_res_meta ?></a></li>
 	<li><a href="#resultados-microformatos"><?php echo $lang_a_res_micro ?></a></li>
 	<li><a href="#resultados-rdf"><?php echo $lang_a_res_rdf ?> <acronym title="Resource Description Framework" xml:lang="en" lang="en">RDF</acronym><?php echo $lang_a_res_rdf_1 ?></a></li>	
+	<li><a href="#resultados-microdata"><?php echo $lang_a_res_microdata ?></a></li>
+	<li><a href="#resultados-rdfa"><?php echo $lang_a_res_rdfa ?></a></li>
+	<li><a href="#resultados-jsonld"><?php echo $lang_a_res_jsonld ?></a></li>
 </ul>
 
 <h2 id="resultados-metadatos"><?php echo $lang_meta1 ?></h2>
@@ -385,6 +392,18 @@ require ("textos_" . $lenguaje . ".inc");
 	href="http://www.example.org/fichero.rdf" /&gt;</code></pre>
 <div><textarea cols="70" rows="15" id="contenidoGeneradoRDF" name="contenidoGeneradoRDF" accesskey="4"><?php echo $vContenidoRDF ?></textarea></div>
 
+<h2 id="resultados-microdata"><?php echo $lang_microdata1 ?></h2>
+<p><label for="contenidoGeneradoMicrodata"><?php echo $lang_microdata2 ?> <code>&lt;body&gt;</code> <?php echo $lang_micro3 ?> <code>&lt;/body&gt;</code>.</label></p>
+<div><textarea cols="70" rows="15" id="contenidoGeneradoMicrodata" name="contenidoGeneradoMicrodata" accesskey="5"><?php echo htmlspecialchars($vContenidoMicrodata, ENT_QUOTES, 'ISO-8859-1') ?></textarea></div>
+
+<h2 id="resultados-rdfa"><?php echo $lang_rdfa1 ?></h2>
+<p><label for="contenidoGeneradoRDFa"><?php echo $lang_rdfa2 ?> <code>&lt;body&gt;</code> <?php echo $lang_micro3 ?> <code>&lt;/body&gt;</code>.</label></p>
+<div><textarea cols="70" rows="15" id="contenidoGeneradoRDFa" name="contenidoGeneradoRDFa" accesskey="6"><?php echo htmlspecialchars($vContenidoRDFa, ENT_QUOTES, 'ISO-8859-1') ?></textarea></div>
+
+<h2 id="resultados-jsonld"><?php echo $lang_jsonld1 ?></h2>
+<p><label for="contenidoGeneradoJSONLD"><?php echo $lang_jsonld2 ?> <code>&lt;head&gt;</code> <?php echo $lang_micro3 ?> <code>&lt;/head&gt;</code>, <?php echo $lang_jsonld3 ?>.</label></p>
+<div><textarea cols="70" rows="15" id="contenidoGeneradoJSONLD" name="contenidoGeneradoJSONLD" accesskey="7"><?php echo htmlspecialchars($vContenidoJSONLD, ENT_QUOTES, 'ISO-8859-1') ?></textarea></div>
+
 </form>
 
 <div id="referencias">
@@ -395,6 +414,9 @@ require ("textos_" . $lenguaje . ".inc");
 
 	<li><a href="http://www.dublincore.org/documents/dcmi-terms/" xml:lang="en" hreflang="en" lang="en"><acronym title="Dublin Core Metadata Initiative">DCMI</acronym> Metadata Terms</a></li>
 	<li><a href="http://microformats.org/" xml:lang="en" hreflang="en" lang="en">microformats.org</a></li>
+	<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Microdata" xml:lang="en" hreflang="en" lang="en">Microdata</a></li>
+	<li><a href="https://www.w3.org/TR/rdfa-primer/" xml:lang="en" hreflang="en" lang="en">RDFa Primer</a></li>
+	<li><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" xml:lang="en" hreflang="en" lang="en">JSON-LD and structured data</a></li>
 </ul>
 </div>
 

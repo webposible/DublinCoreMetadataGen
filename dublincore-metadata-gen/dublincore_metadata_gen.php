@@ -15,6 +15,9 @@ $endTag = ">";
 $vContenidoMetadatos = "";
 $vContenidoMicroformatos = "";
 $vContenidoRDF = "";
+$vContenidoMicrodata = "";
+$vContenidoRDFa = "";
+$vContenidoJSONLD = "";
 $vExisteContenido = false;
 
 /*variables de formulario*/
@@ -128,6 +131,9 @@ function iniciaVariables()
 	global $vContenidoMetadatos;
 	global $vContenidoMicroformatos;
 	global $vContenidoRDF;
+	global $vContenidoMicrodata;
+	global $vContenidoRDFa;
+	global $vContenidoJSONLD;
 
 	/*inicializa las variables usadas en el script con los datos rellenados con el usuario*/
 	if ( isset($_POST['xhtmlhtml']) && ($_POST['xhtmlhtml'] === "xhtml") )
@@ -208,6 +214,9 @@ function iniciaVariables()
 	$vContenidoMetadatos = "";
 	$vContenidoMicroformatos = "";
 	$vContenidoRDF = "";
+	$vContenidoMicrodata = "";
+	$vContenidoRDFa = "";
+	$vContenidoJSONLD = "";
 }
 
 
@@ -459,6 +468,186 @@ function generaMicroformatos()
 	//$vContenidoMicroformatos = $vContenidoMicroformatos . "\n" . '</div>'
 }
 
+function escapeHTMLValue($value)
+{
+	return htmlspecialchars($value, ENT_QUOTES, 'ISO-8859-1');
+}
+
+function generaMicrodata()
+{
+	global $vTitulo, $vUrl, $vDescripcion, $vKeyw1, $vKeyw2, $vKeyw3, $vKeyw4, $vKeyw5;
+	global $vIdioma, $vAutor1Nombre, $vAutor1url, $vColaborador1Nombre, $vColaborador1url;
+	global $vEditor1Nombre, $vEditor1url, $vDerechos1Nombre, $vDerechos1url, $vFechaCreacion;
+	global $vCollection, $vDataset, $vEvent, $vImage, $vInteractiveResource, $vMovingImage;
+	global $vPhysicalObject, $vService, $vSoftware, $vSound, $vStillImage, $vText;
+	global $vRecurso1Nombre, $vRecurso1url, $vRecurso2Nombre, $vRecurso2url, $vContenidoMicrodata;
+
+	$vContenidoMicrodata = '<div itemscope';
+	if ($vUrl !== "") $vContenidoMicrodata .= ' itemid="' . escapeHTMLValue($vUrl) . '"';
+	$vContenidoMicrodata .= '>' . "\n";
+	if ($vTitulo !== "") $vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/title">' . escapeHTMLValue($vTitulo) . '</span>' . "\n";
+	if ($vUrl !== "") $vContenidoMicrodata .= "\t" . '<a itemprop="http://purl.org/dc/elements/1.1/identifier" href="' . escapeHTMLValue($vUrl) . '">' . escapeHTMLValue($vUrl) . '</a>' . "\n";
+	if ($vDescripcion !== "") $vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/description">' . escapeHTMLValue($vDescripcion) . '</span>' . "\n";
+	foreach (array($vKeyw1, $vKeyw2, $vKeyw3, $vKeyw4, $vKeyw5) as $keyword)
+	{
+		if ($keyword !== "") $vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/subject">' . escapeHTMLValue($keyword) . '</span>' . "\n";
+	}
+	if ($vIdioma !== "") $vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/language">' . escapeHTMLValue($vIdioma) . '</span>' . "\n";
+
+	$people = array(
+		array("creator", $vAutor1Nombre, $vAutor1url),
+		array("contributor", $vColaborador1Nombre, $vColaborador1url),
+		array("publisher", $vEditor1Nombre, $vEditor1url)
+	);
+	foreach ($people as $person)
+	{
+		$name = $person[1];
+		$url = $person[2];
+		if ($name !== "" || $url !== "")
+		{
+			$label = ($name !== "") ? $name : $url;
+			$vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/' . $person[0] . '">';
+			if ($url !== "") $vContenidoMicrodata .= '<a href="' . escapeHTMLValue($url) . '">' . escapeHTMLValue($label) . '</a>';
+			else $vContenidoMicrodata .= escapeHTMLValue($label);
+			$vContenidoMicrodata .= '</span>' . "\n";
+		}
+	}
+	if ($vDerechos1Nombre !== "" || $vDerechos1url !== "")
+	{
+		$rights = ($vDerechos1Nombre !== "") ? $vDerechos1Nombre : $vDerechos1url;
+		$vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/rights">';
+		if ($vDerechos1url !== "") $vContenidoMicrodata .= '<a href="' . escapeHTMLValue($vDerechos1url) . '">' . escapeHTMLValue($rights) . '</a>';
+		else $vContenidoMicrodata .= escapeHTMLValue($rights);
+		$vContenidoMicrodata .= '</span>' . "\n";
+	}
+	if ($vFechaCreacion !== "") $vContenidoMicrodata .= "\t" . '<time itemprop="http://purl.org/dc/terms/created" datetime="' . escapeHTMLValue($vFechaCreacion) . '">' . escapeHTMLValue($vFechaCreacion) . '</time>' . "\n";
+
+	$typeNames = array("Collection"=>$vCollection,"Dataset"=>$vDataset,"Event"=>$vEvent,"Image"=>$vImage,"InteractiveResource"=>$vInteractiveResource,"MovingImage"=>$vMovingImage,"PhysicalObject"=>$vPhysicalObject,"Service"=>$vService,"Software"=>$vSoftware,"Sound"=>$vSound,"StillImage"=>$vStillImage,"Text"=>$vText);
+	foreach ($typeNames as $name => $selected)
+	{
+		if ($selected) $vContenidoMicrodata .= "\t" . '<span itemprop="http://purl.org/dc/elements/1.1/type">http://purl.org/dc/dcmitype/' . $name . '</span>' . "\n";
+	}
+	foreach (array(array($vRecurso1Nombre,$vRecurso1url),array($vRecurso2Nombre,$vRecurso2url)) as $relation)
+	{
+		if ($relation[0] !== "" || $relation[1] !== "")
+		{
+			$vContenidoMicrodata .= "\t" . '<a itemprop="http://purl.org/dc/elements/1.1/relation"';
+			if ($relation[1] !== "") $vContenidoMicrodata .= ' href="' . escapeHTMLValue($relation[1]) . '"';
+			$vContenidoMicrodata .= '>' . escapeHTMLValue(($relation[0] !== "") ? $relation[0] : $relation[1]) . '</a>' . "\n";
+		}
+	}
+	$vContenidoMicrodata .= '</div>';
+}
+
+function generaRDFa()
+{
+	global $vTitulo, $vUrl, $vDescripcion, $vKeyw1, $vKeyw2, $vKeyw3, $vKeyw4, $vKeyw5;
+	global $vIdioma, $vAutor1Nombre, $vAutor1url, $vColaborador1Nombre, $vColaborador1url;
+	global $vEditor1Nombre, $vEditor1url, $vDerechos1Nombre, $vDerechos1url, $vFechaCreacion;
+	global $vCollection, $vDataset, $vEvent, $vImage, $vInteractiveResource, $vMovingImage;
+	global $vPhysicalObject, $vService, $vSoftware, $vSound, $vStillImage, $vText;
+	global $vRecurso1Nombre, $vRecurso1url, $vRecurso2Nombre, $vRecurso2url, $vContenidoRDFa;
+
+	$vContenidoRDFa = '<div prefix="dc: http://purl.org/dc/elements/1.1/ dcterms: http://purl.org/dc/terms/ dcmitype: http://purl.org/dc/dcmitype/"';
+	if ($vUrl !== "") $vContenidoRDFa .= ' resource="' . escapeHTMLValue($vUrl) . '"';
+	$vContenidoRDFa .= '>' . "\n";
+	if ($vTitulo !== "") $vContenidoRDFa .= "\t" . '<span property="dc:title">' . escapeHTMLValue($vTitulo) . '</span>' . "\n";
+	if ($vUrl !== "") $vContenidoRDFa .= "\t" . '<a property="dc:identifier" href="' . escapeHTMLValue($vUrl) . '">' . escapeHTMLValue($vUrl) . '</a>' . "\n";
+	if ($vDescripcion !== "") $vContenidoRDFa .= "\t" . '<span property="dc:description">' . escapeHTMLValue($vDescripcion) . '</span>' . "\n";
+	foreach (array($vKeyw1, $vKeyw2, $vKeyw3, $vKeyw4, $vKeyw5) as $keyword)
+	{
+		if ($keyword !== "") $vContenidoRDFa .= "\t" . '<span property="dc:subject">' . escapeHTMLValue($keyword) . '</span>' . "\n";
+	}
+	if ($vIdioma !== "") $vContenidoRDFa .= "\t" . '<span property="dc:language">' . escapeHTMLValue($vIdioma) . '</span>' . "\n";
+
+	$people = array(
+		array("creator", $vAutor1Nombre, $vAutor1url),
+		array("contributor", $vColaborador1Nombre, $vColaborador1url),
+		array("publisher", $vEditor1Nombre, $vEditor1url)
+	);
+	foreach ($people as $person)
+	{
+		$name = $person[1];
+		$url = $person[2];
+		if ($name !== "" || $url !== "")
+		{
+			$label = ($name !== "") ? $name : $url;
+			$vContenidoRDFa .= "\t" . '<a property="dc:' . $person[0] . '"' . (($url !== "") ? ' href="' . escapeHTMLValue($url) . '"' : '') . '>' . escapeHTMLValue($label) . '</a>' . "\n";
+		}
+	}
+	if ($vDerechos1Nombre !== "" || $vDerechos1url !== "")
+	{
+		$rights = ($vDerechos1Nombre !== "") ? $vDerechos1Nombre : $vDerechos1url;
+		$vContenidoRDFa .= "\t" . '<a property="dc:rights"' . (($vDerechos1url !== "") ? ' href="' . escapeHTMLValue($vDerechos1url) . '"' : '') . '>' . escapeHTMLValue($rights) . '</a>' . "\n";
+	}
+	if ($vFechaCreacion !== "") $vContenidoRDFa .= "\t" . '<time property="dcterms:created" datetime="' . escapeHTMLValue($vFechaCreacion) . '">' . escapeHTMLValue($vFechaCreacion) . '</time>' . "\n";
+
+	$typeNames = array("Collection"=>$vCollection,"Dataset"=>$vDataset,"Event"=>$vEvent,"Image"=>$vImage,"InteractiveResource"=>$vInteractiveResource,"MovingImage"=>$vMovingImage,"PhysicalObject"=>$vPhysicalObject,"Service"=>$vService,"Software"=>$vSoftware,"Sound"=>$vSound,"StillImage"=>$vStillImage,"Text"=>$vText);
+	foreach ($typeNames as $name => $selected)
+	{
+		if ($selected) $vContenidoRDFa .= "\t" . '<span property="dc:type" resource="http://purl.org/dc/dcmitype/' . $name . '">http://purl.org/dc/dcmitype/' . $name . '</span>' . "\n";
+	}
+	foreach (array(array($vRecurso1Nombre,$vRecurso1url),array($vRecurso2Nombre,$vRecurso2url)) as $relation)
+	{
+		if ($relation[0] !== "" || $relation[1] !== "")
+		{
+			$vContenidoRDFa .= "\t" . '<a property="dc:relation"' . (($relation[1] !== "") ? ' href="' . escapeHTMLValue($relation[1]) . '"' : '') . '>' . escapeHTMLValue(($relation[0] !== "") ? $relation[0] : $relation[1]) . '</a>' . "\n";
+		}
+	}
+	$vContenidoRDFa .= '</div>';
+}
+
+function generaJSONLD()
+{
+	global $vTitulo, $vUrl, $vDescripcion, $vKeyw1, $vKeyw2, $vKeyw3, $vKeyw4, $vKeyw5;
+	global $vIdioma, $vAutor1Nombre, $vAutor1url, $vColaborador1Nombre, $vColaborador1url;
+	global $vEditor1Nombre, $vEditor1url, $vDerechos1Nombre, $vDerechos1url, $vFechaCreacion;
+	global $vCollection, $vDataset, $vEvent, $vImage, $vInteractiveResource, $vMovingImage;
+	global $vPhysicalObject, $vService, $vSoftware, $vSound, $vStillImage, $vText;
+	global $vRecurso1Nombre, $vRecurso1url, $vRecurso2Nombre, $vRecurso2url, $vContenidoJSONLD;
+
+	$data = array("@context" => array("dc"=>"http://purl.org/dc/elements/1.1/","dcterms"=>"http://purl.org/dc/terms/","dcmitype"=>"http://purl.org/dc/dcmitype/"));
+	if ($vUrl !== "") { $data["@id"] = $vUrl; $data["dc:identifier"] = $vUrl; }
+	if ($vTitulo !== "") $data["dc:title"] = $vTitulo;
+	if ($vDescripcion !== "") $data["dc:description"] = $vDescripcion;
+	$subjects = array();
+	foreach (array($vKeyw1,$vKeyw2,$vKeyw3,$vKeyw4,$vKeyw5) as $keyword) if ($keyword !== "") $subjects[] = $keyword;
+	if (count($subjects) > 0) $data["dc:subject"] = $subjects;
+	if ($vIdioma !== "") $data["dc:language"] = $vIdioma;
+	$people = array(
+		array("dc:creator",$vAutor1Nombre,$vAutor1url),
+		array("dc:contributor",$vColaborador1Nombre,$vColaborador1url),
+		array("dc:publisher",$vEditor1Nombre,$vEditor1url)
+	);
+	foreach ($people as $person)
+	{
+		if ($person[1] !== "" || $person[2] !== "")
+		{
+			$data[$person[0]] = ($person[1] !== "") ? $person[1] : $person[2];
+		}
+	}
+	if ($vDerechos1Nombre !== "" || $vDerechos1url !== "")
+		$data["dc:rights"] = ($vDerechos1Nombre !== "") ? $vDerechos1Nombre : $vDerechos1url;
+	if ($vFechaCreacion !== "") $data["dcterms:created"] = $vFechaCreacion;
+
+	$types = array();
+	$typeNames = array("Collection"=>$vCollection,"Dataset"=>$vDataset,"Event"=>$vEvent,"Image"=>$vImage,"InteractiveResource"=>$vInteractiveResource,"MovingImage"=>$vMovingImage,"PhysicalObject"=>$vPhysicalObject,"Service"=>$vService,"Software"=>$vSoftware,"Sound"=>$vSound,"StillImage"=>$vStillImage,"Text"=>$vText);
+	foreach ($typeNames as $name => $selected) if ($selected) $types[] = "http://purl.org/dc/dcmitype/" . $name;
+	if (count($types) > 0) $data["dc:type"] = $types;
+
+	$relations = array();
+	foreach (array(array($vRecurso1Nombre,$vRecurso1url),array($vRecurso2Nombre,$vRecurso2url)) as $relation)
+	{
+		if ($relation[0] !== "" || $relation[1] !== "")
+			$relations[] = ($relation[0] !== "") ? $relation[0] : $relation[1];
+	}
+	if (count($relations) > 0) $data["dc:relation"] = $relations;
+
+	$json = json_encode($data);
+	if ($json === false) $json = "{}";
+	$vContenidoJSONLD = '<script type="application/ld+json">' . "\n" . $json . "\n" . '</script>';
+}
+
 
 function generaRDF()
 {
@@ -645,6 +834,9 @@ if ( isset($_POST['generate']) )
 	generaMetadatos();
 	generaMicroformatos();
 	generaRDF();
+	generaMicrodata();
+	generaRDFa();
+	generaJSONLD();
 }
 
 ?>

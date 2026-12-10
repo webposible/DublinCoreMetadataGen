@@ -9,7 +9,7 @@
     <doap:homepage rdf:resource="http://www.webposible.com/utilidades/dublincore-metadata-gen/"/>
 
     <doap:created>2005-11-22</doap:created>
-    <doap:description>Dublincore Metadata Gen es una aplicaci?n, realizada con PHP, genera tres tipos de metadatos de Dublin Core: Metadatos para insertar en documentos HTML ? XHTML, Microformatos de Dublin Core y Fichero RDF.</doap:description>
+    <doap:description>Dublincore Metadata Gen es una aplicación realizada con PHP que genera seis formatos de metadatos Dublin Core: HTML/XHTML, Microformatos, RDF, Microdata, RDFa y JSON-LD.</doap:description>
     <doap:shortdesc>Generador de metadatos de Dublin Core</doap:shortdesc>
     <doap:programming-language>PHP</doap:programming-language>
     <doap:license rdf:resource="http://usefulinc.com/doap/licenses/gpl"/>
