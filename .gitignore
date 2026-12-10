@@ -1,0 +1,35 @@
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+.history/
+
+# Node.js
+node_modules/
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Formatting
+.prettierrc
+
+# PHP
+.phpunit.result.cache
+.php_cs.cache
+.php-cs-fixer.cache
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+
+# Editor backups
+*~
+*.bak
+*.swp

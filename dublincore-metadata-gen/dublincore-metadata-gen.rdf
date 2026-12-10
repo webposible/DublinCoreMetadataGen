@@ -5,13 +5,12 @@
 	xmlns:dcterms="http://purl.org/dc/terms/"
 	xmlns:dcmitype="http://purl.org/dc/dcmitype/"
 	xmlns:admin="http://webns.net/mvcb/">
-
+ 
 <rdf:Description rdf:about="http://www.webposible.com/utilidades/dublincore-metadata-gen/">
 	<dc:title>Dublincore Metadata Gen: Generador de metadatos dublincore</dc:title>
 	<dc:description>Dublincore Metadata Gen es una aplicaci&#243;n realizada con PHP que genera seis formatos de metadatos Dublin Core: HTML/XHTML, Microformatos, RDF, Microdata, RDFa y JSON-LD.</dc:description>
 	<dc:subject>
 		<rdf:Bag>
-
 			<rdf:li>dublincore</rdf:li>
 			<rdf:li>metadatos</rdf:li>
 			<rdf:li>microformatos</rdf:li>
@@ -29,7 +28,7 @@
 	<dc:publisher dc:source="http://www.webposible.com/autor.html" rdfs:Literal="Alejandro Gonzalo Bravo Garc&#237;a" />
 	<dc:license dc:source="http://www.gnu.org/copyleft/gpl.html" rdfs:Literal="GNU General Public License" />
 	<dcterms:Created><dcterms:W3CDTF><rdf:value>2005-11-22</rdf:value></dcterms:W3CDTF></dcterms:Created>
-	<dcterms:Modified><dcterms:W3CDTF><rdf:value>2008-09-31</rdf:value></dcterms:W3CDTF></dcterms:Modified>
+	<dcterms:Modified><dcterms:W3CDTF><rdf:value>2026-12-10</rdf:value></dcterms:W3CDTF></dcterms:Modified>
 	<dc:type rdfs:value="http://purl.org/dc/dcmitype/Dataset" />
 	<dc:type rdfs:value="http://purl.org/dc/dcmitype/Software" />
 	<dc:type rdfs:value="http://purl.org/dc/dcmitype/Text" />
