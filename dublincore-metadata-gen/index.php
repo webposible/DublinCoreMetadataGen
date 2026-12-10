@@ -111,13 +111,7 @@ require ("textos_" . $lenguaje . ".inc");
 	<meta name="DCTERMS.isPartOf" content="http://www.webposible.com/utilidades/" />
 	<meta name="DCTERMS.license" content="http://www.gnu.org/copyleft/gpl.html" />
 	<meta name="DCTERMS.rightsHolder" content="http://www.webposible.com/autor.html" />
-	<script src="http://www.google-analytics.com/ga.js" type="text/javascript"></script>
-	<script type="text/javascript">
-	try{
-	var pageTracker = _gat._getTracker("UA-1083995-1");
-	pageTracker._trackPageview();
-	} catch(err) {}
-	</script>
+	
 </head>
 <body xml:lang="<?php echo $lenguaje ?>" lang="<?php echo $lenguaje ?>">
 <div id="logo">
